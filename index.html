@@ -134,6 +134,7 @@ const show=n=>{screens.forEach(s=>$('s-'+s).classList.toggle('hide',s!==n));scro
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.go)));
 const KEY='xinxiFlowPassport';
 const st={nick:'',job:'',from:'',fromOther:'',type:'',moon:'上弦月',imagine:'',cert:false,photo:'',no:''};
+if(/[?&]reset=1/.test(location.search)){try{localStorage.removeItem(KEY)}catch(e){}history.replaceState(null,'',location.pathname)}
 try{Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 if(st.moon==='盈凸'+'月')st.moon='快滿月';
 if(!/^XF-\d{4,}$/.test(st.no||''))st.no='';
