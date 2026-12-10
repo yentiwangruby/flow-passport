@@ -113,7 +113,7 @@ input[type=text],select{display:block;width:100%;height:46px;margin-top:6px;bord
     <h2>領一枚心流站認證章</h2>
     <p style="margin:8px 0 0">完成「心流站許願問卷」，就能獲得一枚星星閃亮的<b>心流站認證章</b>，直接蓋在你的護照上！</p><p style="margin:6px 0 0">問卷 4 大題，大約 2 分鐘：</p>
     <ol><li>身心靈的年資？😆</li><li>你接觸身心靈的入門主題是什麼呢？</li><li>你期待心流站成為什麼樣子？</li><li>期待 2027 年能有哪些課程可以讓你報名參加呢？</li></ol>
-    <p class="muted" style="margin:4px 0 0">第 2～4 題後面都可以自己寫下你的想法，沒有也可以跳過</p>
+    <p class="muted" style="margin:4px 0 0">第 2～4 題可以複選</p>
     <a class="btn" href="https://liff.line.me/2008558619-05xDrAVE?projectId=cmknpsub8001z32s82l3usykw&amp;goto=%2Fext%2Fquiz%2Fcmxgywz1g044m3nr4n9edkbjt" target="_blank" rel="noopener">去冒險旅程填問卷</a>
     <p class="muted" style="margin:8px 0 0;text-align:center">填完回到這個頁面，按下面的按鈕蓋章</p>
     <button class="btn ghost" id="stampBtn">我填好了，幫我蓋章</button>
@@ -201,9 +201,14 @@ if(!(logo.getAttribute('src')||'').startsWith('data:image'))logo.style.display='
 const draw=async()=>{
   try{await Promise.all([document.fonts.load('700 60px "Noto Serif TC"'),document.fonts.load('500 40px "Noto Sans TC"'),document.fonts.load('700 40px "Noto Sans TC"')])}catch(e){}
   const c=$('cv'),x=c.getContext('2d'),W=1080,H=1350,SERIF='"Noto Serif TC",serif',SANS='"Noto Sans TC",sans-serif';
-  x.fillStyle='#DDBFE4';x.fillRect(0,0,W,H);
+  {const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#E6CDF0');g.addColorStop(.35,'#CFA8E3');g.addColorStop(.65,'#DCC0EC');g.addColorStop(1,'#BE93DA');x.fillStyle=g;x.fillRect(0,0,W,H);
+  const sh=x.createLinearGradient(0,H*.15,W,H*.85);sh.addColorStop(0,'rgba(255,236,170,0)');sh.addColorStop(.45,'rgba(255,236,170,.0)');sh.addColorStop(.52,'rgba(255,240,190,.45)');sh.addColorStop(.6,'rgba(255,236,170,0)');sh.addColorStop(1,'rgba(255,236,170,0)');x.fillStyle=sh;x.fillRect(0,0,W,H);
+  let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
+  for(let i=0;i<260;i++){const px=rnd()*W,py=rnd()*H,r=rnd()*2.2+.6;x.fillStyle='rgba(255,'+(215+rnd()*30|0)+','+(120+rnd()*60|0)+','+(.35+rnd()*.5)+')';x.beginPath();x.arc(px,py,r,0,7);x.fill()}
+  const star=(px,py,r)=>{x.save();x.translate(px,py);x.fillStyle='rgba(255,245,200,.95)';x.shadowColor='rgba(255,215,110,.9)';x.shadowBlur=r*1.6;x.beginPath();x.moveTo(0,-r);x.quadraticCurveTo(0,0,r,0);x.quadraticCurveTo(0,0,0,r);x.quadraticCurveTo(0,0,-r,0);x.quadraticCurveTo(0,0,0,-r);x.fill();x.restore()};
+  [[120,110,16],[960,150,20],[170,300,10],[930,300,12],[70,700,12],[1010,620,14],[60,1050,16],[1020,1000,11],[200,1295,12],[880,1290,16],[540,1318,8],[330,70,9],[760,80,10]].forEach(a=>star(...a));}
   const rr=(a,b,w,h,r)=>{x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()};
-  x.strokeStyle='#B8912F';x.lineWidth=4;rr(36,36,W-72,H-72,36);x.stroke();
+  {const gb=x.createLinearGradient(0,0,W,H);gb.addColorStop(0,'#F6DC8A');gb.addColorStop(.3,'#B8912F');gb.addColorStop(.5,'#FFF0B8');gb.addColorStop(.7,'#B8912F');gb.addColorStop(1,'#F0D27A');x.strokeStyle=gb;}x.lineWidth=5;rr(36,36,W-72,H-72,36);x.stroke();x.strokeStyle='#B8912F';
   x.fillStyle='#FBF8F1';rr(80,330,W-160,880,32);x.fill();x.lineWidth=3;x.stroke();
   if(logo.complete&&logo.naturalWidth){const lw=150,lh=lw*logo.naturalHeight/logo.naturalWidth;x.drawImage(logo,(W-lw)/2,52,lw,lh)}
   x.fillStyle='#2B2550';x.textAlign='center';
